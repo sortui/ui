@@ -63,7 +63,7 @@ const Toaster = ({
           ),
           icon: cn("mt-0.5", classNames?.icon),
           actionButton: cn(
-            "h-6! rounded-md! bg-primary! bg-linear-to-b! from-white/20 to-transparent to-[67.7%] px-2! text-xs! font-medium! text-primary-foreground! shadow-(--shadow-primary-control)! hover:from-white/35 focus-visible:ring-2 focus-visible:ring-ring/30 [[data-cancel]+&]:-ml-1.5!",
+            "h-6! rounded-md! bg-primary! px-2! text-xs! font-medium! text-primary-foreground! hover:bg-primary/90! focus-visible:ring-2 focus-visible:ring-ring/30 [[data-cancel]+&]:-ml-1.5!",
             classNames?.actionButton
           ),
           cancelButton: cn(

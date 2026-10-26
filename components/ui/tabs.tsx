@@ -49,7 +49,7 @@ const tabsIndicatorVariants = cva("absolute -z-10", {
   variants: {
     variant: {
       default:
-        "top-(--active-tab-top) left-(--active-tab-left) h-(--active-tab-height) w-(--active-tab-width) rounded-md bg-raised bg-linear-to-b from-white/10 to-transparent shadow-xs inset-shadow-[0_0.5px_0_oklch(1_0_0/25%)] transition-[top,left,width,height] duration-200 ease-out motion-reduce:transition-none",
+        "top-(--active-tab-top) left-(--active-tab-left) h-(--active-tab-height) w-(--active-tab-width) rounded-md bg-raised shadow-xs transition-[top,left,width,height] duration-200 ease-out motion-reduce:transition-none",
       secondary:
         "top-(--active-tab-top) left-(--active-tab-left) h-(--active-tab-height) w-(--active-tab-width) rounded-md bg-fill-2 transition-[top,left,width,height] duration-200 ease-out motion-reduce:transition-none",
       primary:

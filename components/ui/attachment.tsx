@@ -10,7 +10,7 @@ const revealActions =
   "*:data-[slot=attachment-actions]:transition-opacity [@media(hover:hover)]:*:data-[slot=attachment-actions]:opacity-0 hover:*:data-[slot=attachment-actions]:opacity-100 has-[:focus-visible]:*:data-[slot=attachment-actions]:opacity-100 data-[state=error]:*:data-[slot=attachment-actions]:opacity-100"
 
 const attachmentVariants = cva(
-  "group/attachment relative flex min-w-0 rounded-xl bg-popover text-sm text-popover-foreground shadow-[0_1px_1px_-1px_oklch(0.371_0_0/6%),0_2px_2px_-1px_oklch(0.371_0_0/3%)] transition-colors after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:shadow-[inset_0_1px_0_oklch(1_0_0/15%)] after:inset-ring-1 after:inset-ring-border has-[:focus-visible]:ring-3 has-[:focus-visible]:ring-ring/30 data-[state=error]:after:inset-ring-destructive/30",
+  "group/attachment relative flex min-w-0 rounded-xl bg-popover text-sm text-popover-foreground shadow-[0_1px_1px_-1px_oklch(0.371_0_0/6%),0_2px_2px_-1px_oklch(0.371_0_0/3%)] transition-colors after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:inset-ring-1 after:inset-ring-border has-[:focus-visible]:ring-3 has-[:focus-visible]:ring-ring/30 data-[state=error]:after:inset-ring-destructive/30",
   {
     variants: {
       type: {

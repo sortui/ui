@@ -564,7 +564,7 @@ function AIChatComposer({
               } as React.CSSProperties)
         }
         className={cn(
-          "group/ai-chat-composer relative grid w-full grid-cols-[auto_minmax(0,1fr)_auto] items-center rounded-3xl bg-popover text-xs text-popover-foreground shadow-[0_-1px_0_oklch(1_0_0/20%),0_4px_16px_-4px_oklch(0.371_0_0/0.02),0_0_10px_oklch(0.371_0_0/0.03)] ring-1 ring-field-border [grid-template-areas:'leading_input_trailing'] has-data-measuring:invisible has-data-[slot=ai-chat-composer-header]:[grid-template-areas:'header_header_header'_'input_input_input'_'leading_._trailing'] has-[[data-slot=ai-chat-composer-leading]>[data-slot=badge]]:[grid-template-areas:'header_header_header'_'input_input_input'_'leading_._trailing'] data-[dictating=true]:data-[empty=false]:[grid-template-areas:'header_header_header'_'input_input_input'_'record_record_record'] data-[dictating=true]:data-[empty=true]:[grid-template-areas:'header_header_header'_'record_record_record'] data-[maximized=true]:h-[min(var(--ai-chat-composer-max-height,100dvh),--spacing(160))] data-[maximized=true]:grid-rows-[auto_minmax(0,1fr)_auto] data-[multiline=true]:[grid-template-areas:'header_header_header'_'input_input_input'_'leading_._trailing']",
+          "group/ai-chat-composer relative grid w-full grid-cols-[auto_minmax(0,1fr)_auto] items-center rounded-xl bg-popover text-xs text-popover-foreground shadow-[0_4px_16px_-4px_oklch(0.371_0_0/0.02),0_0_10px_oklch(0.371_0_0/0.03)] ring-1 ring-field-border [grid-template-areas:'leading_input_trailing'] has-data-measuring:invisible has-data-[slot=ai-chat-composer-header]:[grid-template-areas:'header_header_header'_'input_input_input'_'leading_._trailing'] has-[[data-slot=ai-chat-composer-leading]>[data-slot=badge]]:[grid-template-areas:'header_header_header'_'input_input_input'_'leading_._trailing'] data-[dictating=true]:data-[empty=false]:[grid-template-areas:'header_header_header'_'input_input_input'_'record_record_record'] data-[dictating=true]:data-[empty=true]:[grid-template-areas:'header_header_header'_'record_record_record'] data-[maximized=true]:h-[min(var(--ai-chat-composer-max-height,100dvh),--spacing(160))] data-[maximized=true]:grid-rows-[auto_minmax(0,1fr)_auto] data-[multiline=true]:[grid-template-areas:'header_header_header'_'input_input_input'_'leading_._trailing']",
           className
         )}
         {...props}
@@ -597,12 +597,13 @@ function DictationBar({
       data-slot="ai-chat-composer-dictation"
       className="flex min-w-0 items-center [grid-area:record]"
     >
-      <div className="py-1.5 pl-1.5 [&>button]:rounded-full">
+      <div className="py-1.5 pl-1.5">
         <Button
           type="button"
           variant="secondary"
           size="icon-sm"
           aria-label="Cancel dictation"
+          className="text-muted-foreground hover:text-foreground"
           onClick={dictation.cancel}
         >
           <XIcon />
@@ -637,13 +638,14 @@ function DictationBar({
           })}
         </div>
       )}
-      <div className="flex items-center gap-1 py-1.5 pr-1.5 [&>button]:rounded-full">
+      <div className="flex items-center gap-1 py-1.5 pr-1.5">
         <Button
           ref={stopRef}
           type="button"
           variant="secondary"
           size="icon-sm"
           aria-label="Stop dictation"
+          className="text-muted-foreground hover:text-foreground"
           aria-disabled={transcribing || undefined}
           onClick={() => {
             if (!transcribing) dictation.stop()
@@ -695,7 +697,7 @@ type AIChatComposerCommand = {
 }
 
 const textBoxClassName =
-  "group-data-[dictating=true]/ai-chat-composer:group-data-[empty=true]/ai-chat-composer:hidden group-data-[dictating=true]/ai-chat-composer:px-3 px-2 py-2.5 leading-5 [grid-area:input] group-has-data-[slot=ai-chat-composer-header]/ai-chat-composer:px-3 group-has-[[data-slot=ai-chat-composer-leading]>[data-slot=badge]]/ai-chat-composer:px-3 group-data-[multiline=true]/ai-chat-composer:px-3 data-fade-bottom:[mask-image:linear-gradient(to_bottom,transparent,black_var(--fade-top,0px),black_calc(100%_-_var(--fade-bottom,0px)),transparent)] data-fade-bottom:[--fade-bottom:--spacing(6)] data-fade-top:[mask-image:linear-gradient(to_bottom,transparent,black_var(--fade-top,0px),black_calc(100%_-_var(--fade-bottom,0px)),transparent)] data-fade-top:[--fade-top:--spacing(6)]"
+  "group-data-[dictating=true]/ai-chat-composer:group-data-[empty=true]/ai-chat-composer:hidden group-data-[dictating=true]/ai-chat-composer:px-3 px-2 py-2.5 text-sm leading-5 [grid-area:input] group-has-data-[slot=ai-chat-composer-header]/ai-chat-composer:px-3 group-has-[[data-slot=ai-chat-composer-leading]>[data-slot=badge]]/ai-chat-composer:px-3 group-data-[multiline=true]/ai-chat-composer:px-3 data-fade-bottom:[mask-image:linear-gradient(to_bottom,transparent,black_var(--fade-top,0px),black_calc(100%_-_var(--fade-bottom,0px)),transparent)] data-fade-bottom:[--fade-bottom:--spacing(6)] data-fade-top:[mask-image:linear-gradient(to_bottom,transparent,black_var(--fade-top,0px),black_calc(100%_-_var(--fade-bottom,0px)),transparent)] data-fade-top:[--fade-top:--spacing(6)]"
 
 const escapeRegExp = (text: string) =>
   text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")
@@ -1334,7 +1336,7 @@ function AIChatComposerLeading({
     <div
       data-slot="ai-chat-composer-leading"
       className={cn(
-        "flex items-center gap-1 py-1.5 pl-1.5 [grid-area:leading] group-data-[dictating=true]/ai-chat-composer:hidden [&>:not([data-slot=badge])+[data-slot=badge]]:ml-1 [&>button]:rounded-full",
+        "flex items-center gap-1 py-1.5 pl-1.5 [grid-area:leading] group-data-[dictating=true]/ai-chat-composer:hidden [&>:not([data-slot=badge])+[data-slot=badge]]:ml-1 [&>button:not([data-slot=ai-chat-composer-submit])]:text-muted-foreground [&>button:not([data-slot=ai-chat-composer-submit]):hover]:text-foreground",
         className
       )}
       {...props}
@@ -1350,7 +1352,7 @@ function AIChatComposerTrailing({
     <div
       data-slot="ai-chat-composer-trailing"
       className={cn(
-        "flex items-center justify-end gap-1 py-1.5 pr-1.5 [grid-area:trailing] group-data-[dictating=true]/ai-chat-composer:hidden [&>button]:rounded-full",
+        "flex items-center justify-end gap-1 py-1.5 pr-1.5 [grid-area:trailing] group-data-[dictating=true]/ai-chat-composer:hidden [&>button:not([data-slot=ai-chat-composer-submit])]:text-muted-foreground [&>button:not([data-slot=ai-chat-composer-submit]):hover]:text-foreground",
         className
       )}
       {...props}

@@ -8,9 +8,9 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default:
-          "bg-primary bg-linear-to-b from-white/20 to-transparent to-[67.7%] text-primary-foreground shadow-(--shadow-primary-control) outline-primary-border hover:from-white/35 disabled:bg-muted-foreground disabled:from-white/35 disabled:shadow-(--shadow-primary-control-disabled) disabled:outline-primary-border-disabled [&_[data-badge]]:bg-primary-foreground/20",
+          "bg-primary text-primary-foreground hover:bg-primary/90 disabled:bg-muted-foreground [&_[data-badge]]:bg-primary-foreground/20",
         outline:
-          "bg-control bg-linear-to-b from-white/10 to-transparent to-[67.7%] text-foreground shadow-(--shadow-secondary-control) outline-control-border hover:bg-control-hover hover:from-white/8 disabled:bg-control-hover disabled:from-white/8 aria-expanded:bg-control-hover aria-expanded:from-white/8 [&_[data-badge]]:bg-fill-2",
+          "bg-control text-foreground outline-control-border hover:bg-control-hover disabled:bg-control-hover aria-expanded:bg-control-hover [&_[data-badge]]:bg-fill-2",
         secondary:
           "bg-fill-2 text-foreground hover:bg-fill-3 disabled:bg-fill-2 aria-expanded:bg-fill-3 [&_[data-badge]]:bg-fill-2",
         ghost:
